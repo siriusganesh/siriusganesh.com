@@ -143,6 +143,7 @@ export function formatEntry(e) {
   push('doseG', e.doseG);
   push('yieldG', e.yieldG);
   push('timeS', e.timeS);
+  if (e.pressureBar != null) push('pressureBar', e.pressureBar);
   if (e.grind) push('grind', tsString(e.grind));
   if (e.basket) push('basket', tsString(e.basket));
   if (e.temp) push('temp', tsString(e.temp));
@@ -878,6 +879,7 @@ $('f').onsubmit = (ev) => {
     grind: $('grind').value || undefined, basket: $('basket').value || undefined,
     temp: $('temp').value || undefined, puckScreen: $('puckScreen').checked,
     method: 'espresso',
+    pressureBar: 9,
     notes: $('notes').value || undefined,
     flag: $('flag').value || undefined,
   } });
