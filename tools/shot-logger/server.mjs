@@ -114,7 +114,9 @@ export async function getState() {
     comingSoon: bags.filter((b) => !b.openedDate && !b.closedDate).map(bagRef),
     rebuyBags: [...latestByBean.values()].map(bagRef),
     grinds,
-    baskets: distinct('basket'),
+    // Known baskets from rig, then any other basket already in the log, so a
+    // new basket is selectable before its first shot.
+    baskets: [...new Set([...(mod.rig?.baskets ?? []), ...distinct('basket')])],
     // MaraX V2 has three fixed temp levels; not derived from history so
     // unused levels (Low) are still selectable.
     temps: ['Low', 'Mid', 'High'],
@@ -177,7 +179,9 @@ export function formatBag(b) {
   if (b.specialRelease) push('specialRelease', 'true');
   if (b.type) push('type', tsString(b.type));
   if (b.process) push('process', tsString(b.process));
-  if (b.roastLevel) push('roastLevel', tsString(b.roastLevel));
+  // roastLevel is derived from roastScale on import; write only the source.
+  if (b.roastScale !== undefined) push('roastScale', String(b.roastScale));
+  else if (b.roastLevel) push('roastLevel', tsString(b.roastLevel));
   if (b.origin) push('origin', tsString(b.origin));
   if (b.tastingNotes?.length) push('tastingNotes', arr(b.tastingNotes));
   if (b.producer) push('producer', tsString(b.producer));
