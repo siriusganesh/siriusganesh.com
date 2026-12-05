@@ -57,13 +57,20 @@ export type Bag = {
   specialRelease?: boolean;
   type?: 'single origin' | 'blend' | 'espresso blend';
   process?: 'washed' | 'honey' | 'natural' | 'anaerobic';
+  // roastLevel: display band. When roastScale is set, roastLevel is derived
+  // from it after the bags array (roastLevelFromScale) — do not hand-write
+  // both. Hand-write roastLevel only for bags with no printed scale (other
+  // roasters).
   roastLevel?:
-    | 'ultra light'
     | 'light'
     | 'light-medium'
     | 'medium'
     | 'medium-dark'
     | 'dark';
+  // roastScale: 0 (lightest) – 100 (darkest), read off the light–dark slider
+  // printed on the bag: dot position along the line, measured from a
+  // head-on photo, about ±3. Internal only — never rendered on the page.
+  roastScale?: number;
 
   // origin: one-line human-readable origin description.
   //   single origin → region/country (e.g. "El Progreso, Guatemala", "Yirgacheffe, Ethiopia")
@@ -132,7 +139,6 @@ export type RoastLevel = NonNullable<Bag['roastLevel']>;
  *   medium       10 – 21  (10 days – 3 weeks)
  *   light-medium 14 – 24  (interpolated: between medium and light)
  *   light        18 – 28  (2.5 – 4 weeks; 17.5 rounded up to a whole day)
- *   ultra light  21 – 42  (3 – 6 weeks)
  *
  * These are rules of thumb for espresso on this rig, not measurements. The
  * chart shades the band for the selected bag only, and shades nothing when
@@ -144,8 +150,30 @@ export const PEAK_WINDOW_DAYS: Record<RoastLevel, readonly [number, number]> = {
   medium: [10, 21],
   'light-medium': [14, 24],
   light: [18, 28],
-  'ultra light': [21, 42],
 };
+
+/**
+ * Roast band from the 0–100 bag scale. Lower bound of each band, darkest
+ * first. Cutoffs fit to La Cosecha's own text labels on their 2026 bags
+ * (scale reading → their label): Guatemala 8 light, City Limits 27 light,
+ * Ethiopia 31 light, Decaf Mexico 48 medium, Mexico 51 medium, Merry &
+ * Bright 56 medium, Mokha Java 63 medium, Dulzura 74 medium/dark, Papua New
+ * Guinea 83 dark, Italian Roast 92 dark. 9 of 10 agree; Sendero (22) is
+ * labeled light/medium but its dot sits left of Ethiopia's, so no cutoff
+ * order can match it. light-medium (35–44) has no bag in the lineup today.
+ */
+export const ROAST_LEVEL_CUTOFFS: readonly (readonly [number, RoastLevel])[] = [
+  [80, 'dark'],
+  [65, 'medium-dark'],
+  [45, 'medium'],
+  [35, 'light-medium'],
+  [0, 'light'],
+];
+
+export function roastLevelFromScale(scale: number): RoastLevel {
+  for (const [min, level] of ROAST_LEVEL_CUTOFFS) if (scale >= min) return level;
+  return 'light';
+}
 
 /** Peak window for a bag, or undefined when the bag has no roastLevel. */
 export function peakWindowFor(
@@ -161,6 +189,9 @@ export type ActiveBean = Bag;
 export const rig = {
   machine: 'Lelit Mara X',
   grinder: 'DF64',
+  // Baskets offered by the shot logger, in addition to any basket already in
+  // the log.
+  baskets: ['DEX 15g', 'Mischief Spirit 20-22g h25mm'],
 };
 
 // All bags — coming soon (no dates), open (openedDate, no closedDate), past
@@ -174,7 +205,7 @@ export const bags: Bag[] = [
     closedDate: '2026-05-12',
     type: 'single origin',
     process: 'washed',
-    roastLevel: 'light',
+    roastScale: 8,
     origin: 'El Progreso, Guatemala',
     tastingNotes: ['vanilla', 'peach', 'tangerine'],
     producer: 'Las Moritas',
@@ -191,7 +222,7 @@ export const bags: Bag[] = [
     closedDate: '2026-04-28',
     specialRelease: true,
     type: 'blend',
-    roastLevel: 'medium',
+    roastScale: 63,
     origin: 'Papua New Guinea + Ethiopia',
     tastingNotes: ['fig', 'dried raspberry', 'dark chocolate'],
     chartColor: '#3a73a8',
@@ -203,7 +234,7 @@ export const bags: Bag[] = [
     openedDate: '2026-05-13',
     closedDate: '2026-05-22',
     type: 'espresso blend',
-    roastLevel: 'medium-dark',
+    roastScale: 74,
     origin: 'Brazil + Mexico',
     tastingNotes: ['rich crema', 'velvety body', 'sweet finish'],
     chartColor: '#a8442e',
@@ -216,7 +247,7 @@ export const bags: Bag[] = [
     closedDate: '2026-06-01',
     type: 'single origin',
     process: 'natural',
-    roastLevel: 'light',
+    roastScale: 31,
     origin: 'Yirgacheffe, Ethiopia',
     tastingNotes: ['plum', 'black tea', 'apricot'],
     producer: 'Biloya smallholder farms',
@@ -234,7 +265,7 @@ export const bags: Bag[] = [
     closedDate: '2026-07-20',
     type: 'single origin',
     process: 'washed',
-    roastLevel: 'light',
+    roastScale: 8,
     origin: 'El Progreso, Guatemala',
     tastingNotes: ['vanilla', 'peach', 'tangerine'],
     producer: 'Las Moritas',
@@ -252,7 +283,7 @@ export const bags: Bag[] = [
     closedDate: '2026-06-09',
     specialRelease: true,
     type: 'blend',
-    roastLevel: 'medium',
+    roastScale: 63,
     origin: 'Papua New Guinea + Ethiopia',
     tastingNotes: ['fig', 'dried raspberry', 'dark chocolate'],
     chartColor: '#3a73a8',
@@ -283,7 +314,7 @@ export const bags: Bag[] = [
     closedDate: '2026-08-03',
     type: 'single origin',
     process: 'washed',
-    roastLevel: 'medium',
+    roastScale: 51,
     origin: 'Chiapas, Mexico',
     tastingNotes: ['honey', 'milk chocolate', 'walnut'],
     producer: 'Ricardo Ibarra Baumann',
@@ -305,7 +336,7 @@ export const bags: Bag[] = [
     closedDate: '2026-08-17',
     type: 'single origin',
     process: 'washed',
-    roastLevel: 'medium-dark',
+    roastScale: 83,
     origin: 'Kamano-Kainantu, Eastern Highlands Province',
     tastingNotes: ['molasses', 'cocoa', 'dried fruit'],
     producer: 'Timuza Coffee Cooperative',
@@ -326,7 +357,7 @@ export const bags: Bag[] = [
     openedDate: '2026-08-17',
     closedDate: '2026-08-31',
     type: 'espresso blend',
-    roastLevel: 'light-medium',
+    roastScale: 22,
     origin: 'Brazil + Colombia',
     tastingNotes: ['bright', 'elaborate body', 'crisp finish'],
     elevation: '1,200–2,200 MASL',
@@ -340,7 +371,7 @@ export const bags: Bag[] = [
     closedDate: '2026-09-12',
     type: 'single origin',
     process: 'natural',
-    roastLevel: 'light',
+    roastScale: 31,
     origin: 'Yirgacheffe, Ethiopia',
     tastingNotes: ['plum', 'black tea', 'apricot'],
     producer: 'Biloya smallholder farms',
@@ -357,7 +388,7 @@ export const bags: Bag[] = [
     closedDate: '2026-09-25',
     specialRelease: true,
     type: 'blend',
-    roastLevel: 'medium',
+    roastScale: 63,
     origin: 'Papua New Guinea + Ethiopia',
     tastingNotes: ['fig', 'dried raspberry', 'dark chocolate'],
     chartColor: '#3a73a8',
@@ -370,7 +401,7 @@ export const bags: Bag[] = [
     closedDate: '2026-10-04',
     type: 'single origin',
     process: 'washed',
-    roastLevel: 'light',
+    roastScale: 8,
     origin: 'El Progreso, Guatemala',
     tastingNotes: ['vanilla', 'peach', 'tangerine'],
     producer: 'Las Moritas',
@@ -386,7 +417,7 @@ export const bags: Bag[] = [
     openedDate: '2026-10-18',
     closedDate: '2026-10-28',
     type: 'espresso blend',
-    roastLevel: 'light-medium',
+    roastScale: 22,
     origin: 'Brazil + Colombia',
     tastingNotes: ['bright', 'elaborate body', 'crisp finish'],
     elevation: '1,200–2,200 MASL',
@@ -399,7 +430,7 @@ export const bags: Bag[] = [
     openedDate: '2026-10-04',
     closedDate: '2026-10-18',
     type: 'espresso blend',
-    roastLevel: 'medium-dark',
+    roastScale: 74,
     origin: 'Brazil + Mexico',
     tastingNotes: ['rich crema', 'velvety body', 'sweet finish'],
     chartColor: '#a8442e',
@@ -412,7 +443,7 @@ export const bags: Bag[] = [
     closedDate: '2026-11-18',
     type: 'single origin',
     process: 'washed',
-    roastLevel: 'light',
+    roastScale: 8,
     origin: 'El Progreso, Guatemala',
     tastingNotes: ['vanilla', 'peach', 'tangerine'],
     producer: 'Las Moritas',
@@ -429,7 +460,7 @@ export const bags: Bag[] = [
     closedDate: '2026-11-09',
     type: 'single origin',
     process: 'natural',
-    roastLevel: 'light',
+    roastScale: 31,
     origin: 'Yirgacheffe, Ethiopia',
     tastingNotes: ['plum', 'black tea', 'apricot'],
     producer: 'Biloya smallholder farms',
@@ -446,7 +477,7 @@ export const bags: Bag[] = [
     closedDate: '2026-12-04',
     type: 'single origin',
     process: 'washed',
-    roastLevel: 'medium',
+    roastScale: 51,
     origin: 'Chiapas, Mexico',
     tastingNotes: ['honey', 'milk chocolate', 'walnut'],
     producer: 'Ricardo Ibarra Baumann',
@@ -461,7 +492,7 @@ export const bags: Bag[] = [
     roastDate: '2026-11-24',
     specialRelease: true,
     type: 'blend',
-    roastLevel: 'medium',
+    roastScale: 56,
     origin: 'Mexico + Guatemala',
     tastingNotes: ['dark chocolate', 'honey graham', 'fig'],
     elevation: '1,200–2,200 MASL',
@@ -474,12 +505,17 @@ export const bags: Bag[] = [
     openedDate: '2026-11-26',
     specialRelease: true,
     type: 'blend',
-    roastLevel: 'medium',
+    roastScale: 63,
     origin: 'Papua New Guinea + Ethiopia',
     tastingNotes: ['fig', 'dried raspberry', 'dark chocolate'],
     chartColor: '#3a73a8',
   },
 ];
+
+// Derive roastLevel from roastScale so the band always follows the number.
+for (const b of bags) {
+  if (b.roastScale !== undefined) b.roastLevel = roastLevelFromScale(b.roastScale);
+}
 
 // Derived views. activeBeans = bags currently being brewed (drives the
 // "Currently brewing" card). comingSoonBeans = bought but not yet opened.
