@@ -191,7 +191,7 @@ export const rig = {
   grinder: 'DF64',
   // Baskets offered by the shot logger, in addition to any basket already in
   // the log.
-  baskets: ['DEX 15g', 'Mischief Spirit 20-22g h25mm'],
+  baskets: ['DEX 15g', 'Spirit 20g'],
 };
 
 // All bags — coming soon (no dates), open (openedDate, no closedDate), past
