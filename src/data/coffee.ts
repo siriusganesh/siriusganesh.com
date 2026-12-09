@@ -6864,6 +6864,21 @@ export const brews: BrewEntry[] = [
     puckScreen: true,
     method: 'espresso',
   },
+  {
+    date: '2026-12-09',
+    bean: 'Mokha Java',
+    roaster: 'La Cosecha',
+    roastDate: '2026-11-17',
+    doseG: 15.5,
+    yieldG: 37.4,
+    timeS: 25,
+    pressureBar: 9,
+    grind: 'DF64 #6',
+    basket: 'DEX 15g',
+    temp: 'Mid',
+    puckScreen: true,
+    method: 'espresso',
+  },
 ];
 
 // Helpers used by the page. Kept here so the page file stays about layout.
