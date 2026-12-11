@@ -108,3 +108,53 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # Keeps the "log N+ shots" figure on the resume at the shot count rounded
+  # down to a multiple of 50. Independent of the page deploy: a failure here
+  # never blocks it. LaTeX is installed only when the figure changes.
+  resume-figure:
+    needs: ship
+    if: always() && (github.event_name == 'push' || needs.ship.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: shot-logger-resume
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Update resume figure
+        id: figure
+        run: node tools/resume-figure/update.mjs
+
+      - name: Install LaTeX
+        if: steps.figure.outputs.changed == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-extra texlive-fonts-recommended
+
+      - name: Build resume PDF
+        if: steps.figure.outputs.changed == 'true'
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$RUNNER_TEMP" resume/Sirius-Ganesh-Resume.tex
+          cp "$RUNNER_TEMP/Sirius-Ganesh-Resume.pdf" public/Sirius-Ganesh-Resume.pdf
+
+      - name: Commit resume
+        if: steps.figure.outputs.changed == 'true'
+        env:
+          FIGURE: ${{ steps.figure.outputs.figure }}
+        run: |
+          git config user.name "siriusganesh"
+          git config user.email "siriusganesh@outlook.com"
+          git add resume/Sirius-Ganesh-Resume.tex public/Sirius-Ganesh-Resume.pdf
+          git commit -m "resume: shot count figure to ${FIGURE}+"
+          git pull --rebase origin main
+          git push origin HEAD:main
