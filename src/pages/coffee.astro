@@ -219,7 +219,7 @@ for (let t = Math.ceil(yMin / 0.25) * 0.25; t <= yMax + 1e-9; t += 0.25) {
 // legend, and on the dot in the bean card. Fall back to a cycled palette if
 // a bag hasn't set one yet, or if a brew references a bagId without a
 // matching Bag entry (orphan brews).
-const palette = ['#011f5b', '#990000', '#2a6', '#c70', '#73c'];
+const palette = ['#750014', '#1966ff', '#2a6', '#c70', '#73c'];
 const bagColor = new Map<string, string>();
 [...rawByBagId.keys()].forEach((id, i) => {
   const explicit = bagsByBagId.get(id)?.chartColor;
@@ -616,7 +616,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
               y={M.top}
               width={band.width}
               height={innerH}
-              fill="#dbe3f5"
+              fill="#f1e6e8"
               opacity="0.45"
             />
             <text
@@ -624,7 +624,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
               y={M.top + 12}
               text-anchor="middle"
               font-size="10"
-              fill="#616160"
+              fill="#626a73"
               font-family="IBM Plex Mono, monospace"
             >
               peak window
@@ -634,7 +634,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
               y={M.top + 24}
               text-anchor="middle"
               font-size="10"
-              fill="#616160"
+              fill="#626a73"
               font-family="IBM Plex Mono, monospace"
             >
               {band.level}
@@ -649,7 +649,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
           <g data-bag-id={id} style={id === defaultBagId ? undefined : 'display:none'}>
             <path
               d={band.path}
-              fill={bagColor.get(id) ?? '#011f5b'}
+              fill={bagColor.get(id) ?? '#750014'}
               fill-opacity="0.10"
               stroke="none"
             >
@@ -664,7 +664,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
             <line
               x1={sx(t)} y1={M.top}
               x2={sx(t)} y2={M.top + innerH}
-              stroke="#e4e4df"
+              stroke="#dde1e6"
               stroke-width="1"
             />
             <text
@@ -672,7 +672,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
               y={M.top + innerH + 16}
               text-anchor="middle"
               font-size="10"
-              fill="#616160"
+              fill="#626a73"
               font-family="IBM Plex Mono, monospace"
             >{t}</text>
           </g>
@@ -684,7 +684,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
             <line
               x1={M.left} y1={sy(t)}
               x2={M.left + innerW} y2={sy(t)}
-              stroke="#e4e4df"
+              stroke="#dde1e6"
               stroke-width="1"
             />
             <text
@@ -692,7 +692,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
               y={sy(t) + 3}
               text-anchor="end"
               font-size="10"
-              fill="#616160"
+              fill="#626a73"
               font-family="IBM Plex Mono, monospace"
             >{t.toFixed(2)}</text>
           </g>
@@ -704,7 +704,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
           y={H - 4}
           text-anchor="middle"
           font-size="10"
-          fill="#303130"
+          fill="#40464c"
           font-family="IBM Plex Mono, monospace"
           letter-spacing="0.05em"
         >DAYS OFF ROAST</text>
@@ -714,20 +714,20 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
           transform="rotate(-90)"
           text-anchor="middle"
           font-size="10"
-          fill="#303130"
+          fill="#40464c"
           font-family="IBM Plex Mono, monospace"
           letter-spacing="0.05em"
         >FLOW RATE (g/s)</text>
 
         {/* axes */}
-        <line x1={M.left} y1={M.top + innerH} x2={M.left + innerW} y2={M.top + innerH} stroke="#91928f" stroke-width="1" />
-        <line x1={M.left} y1={M.top} x2={M.left} y2={M.top + innerH} stroke="#91928f" stroke-width="1" />
+        <line x1={M.left} y1={M.top + innerH} x2={M.left + innerW} y2={M.top + innerH} stroke="#8b959e" stroke-width="1" />
+        <line x1={M.left} y1={M.top} x2={M.left} y2={M.top + innerH} stroke="#8b959e" stroke-width="1" />
 
         {/* Individual shots, back layer. Clean shots → hollow dashed ring.
             Tainted shots → small × marker in the bag's color (still on the
             chart, but the title says why it's excluded). */}
         {[...rawByBagId.entries()].map(([id, points]) => {
-          const color = bagColor.get(id) ?? '#011f5b';
+          const color = bagColor.get(id) ?? '#750014';
           const label = bagsByBagId.get(id)
             ? `${bagsByBagId.get(id)!.bean} · ${bagsByBagId.get(id)!.roastDate}`
             : id;
@@ -776,7 +776,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
         {/* Primary series: log-fit degradation curve + per-day mean dots
             (clean shots only). Fit is computed in the frontmatter. */}
         {[...avgByBagId.entries()].map(([id, days]) => {
-          const color = bagColor.get(id) ?? '#011f5b';
+          const color = bagColor.get(id) ?? '#750014';
           const cohortFits = fitsByBagId.get(id) ?? [];
           const label = bagsByBagId.get(id)
             ? `${bagsByBagId.get(id)!.bean} · ${bagsByBagId.get(id)!.roastDate}`
@@ -822,7 +822,7 @@ const nonDefaultRowsByBagId = [...newestFirstByBagId.entries()].filter(
           <span class="legend-x" aria-hidden="true">×</span>excluded
           <span
             class="legend-dot"
-            style="background:#616160;opacity:0.18;border-radius:2px;width:18px"
+            style="background:#626a73;opacity:0.18;border-radius:2px;width:18px"
             aria-hidden="true"
           ></span>bean history (middle half)
         </span>
