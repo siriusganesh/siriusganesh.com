@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    text { fill: #750014; }
-    @media (prefers-color-scheme: dark) { text { fill: #ff1423; } }
+    text { fill: #13294b; }
+    @media (prefers-color-scheme: dark) { text { fill: #ff5f05; } }
   </style>
   <text x="32" y="46" text-anchor="middle"
         font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"

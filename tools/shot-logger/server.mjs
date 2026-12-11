@@ -616,57 +616,57 @@ ${mode === 'pages' ? PAGES_HEAD : ''}
   html { -webkit-text-size-adjust: 100%; }
   /* Phone first: 16px side gutter plus the notch/home-bar safe areas. */
   body { font: 15px/1.6 Verdana, Geneva, "DejaVu Sans", sans-serif; background: #ffffff;
-         color: #212326; max-width: 34rem; margin: 0 auto;
+         color: #252525; max-width: 34rem; margin: 0 auto;
          padding: max(1rem, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
                   max(2rem, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
-  h1 { font-size: 1.15rem; color: #40464c; }
-  h1 .accent { color: #ff1423; }
-  h2, summary.h2 { font-size: .9rem; font-weight: 700; color: #40464c; margin-top: 2.2rem; }
+  h1 { font-size: 1.15rem; color: #13294b; }
+  h1 .accent { color: #ff5f05; }
+  h2, summary.h2 { font-size: .9rem; font-weight: 700; color: #13294b; margin-top: 2.2rem; }
   summary.h2 { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
-  label { display: block; margin-top: .8rem; font-size: .7rem; color: #626a73;
+  label { display: block; margin-top: .8rem; font-size: .7rem; color: #707372;
           text-transform: uppercase; letter-spacing: .06em; }
   /* 16px minimum: iOS Safari zooms the page into any smaller focused field.
      44px minimum height: touch target size. */
   input, select, textarea { width: 100%; box-sizing: border-box; margin-top: .25rem;
-          min-height: 44px; padding: .5rem .6rem; background: #f2f4f8; color: #212326;
-          border: 1px solid #dde1e6; border-radius: 4px;
+          min-height: 44px; padding: .5rem .6rem; background: #f4f4f4; color: #252525;
+          border: 1px solid #c6c7c6; border-radius: 4px;
           font: 16px/1.5 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid #f1e6e8; border-color: #8b959e; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #c4e9f5; border-color: #8e9090; }
   /* minmax(0, 1fr): let columns shrink below their content width, so a long
      select option cannot push the row wider than the screen. */
   .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
   .check { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; min-height: 44px; }
   .check input { width: auto; margin: 0; }
   .check input[type=checkbox] { width: 22px; height: 22px; min-height: 0; }
-  .check label { margin: 0; padding: .6rem 0; text-transform: none; letter-spacing: 0; font-size: .9rem; color: #212326; }
+  .check label { margin: 0; padding: .6rem 0; text-transform: none; letter-spacing: 0; font-size: .9rem; color: #252525; }
   button { margin-top: 1.2rem; width: 100%; min-height: 48px; padding: .6rem; font: inherit;
-          font-weight: 700; background: #750014; color: #fff; border: 0; border-radius: 4px;
+          font-weight: 700; background: #13294b; color: #fff; border: 0; border-radius: 4px;
           cursor: pointer; touch-action: manipulation; }
-  :focus-visible { outline: 2px solid #750014; outline-offset: 2px; }
-  button:hover:not(:disabled) { background: #52000e; }
+  :focus-visible { outline: 2px solid #13294b; outline-offset: 2px; }
+  button:hover:not(:disabled) { background: #c84113; }
   button:disabled { opacity: .45; cursor: default; }
-  button.secondary { background: #f1e6e8; color: #750014; }
-  button.secondary:hover:not(:disabled) { background: #e6d1d5; }
-  #editing { margin-top: 1rem; padding: .5rem .7rem; background: #f1e6e8; border: 1px solid #750014;
+  button.secondary { background: #c4e9f5; color: #13294b; }
+  button.secondary:hover:not(:disabled) { background: #a9ccdc; }
+  #editing { margin-top: 1rem; padding: .5rem .7rem; background: #f4f4f4; border: 1px solid #c84113;
              border-radius: 4px; font-size: .85rem; }
-  #editing a { color: #750014; cursor: pointer; text-decoration: underline;
+  #editing a { color: #c84113; cursor: pointer; text-decoration: underline;
                display: inline-block; padding: .6rem 0; }
   #batch, #recent { list-style: none; padding: 0; margin: 1rem 0 0; }
   #batch li, #recent li { display: flex; justify-content: space-between; align-items: center;
               gap: .6rem; padding: .35rem .6rem;
-              background: #f2f4f8; border: 1px solid #dde1e6; border-radius: 4px; margin-top: .4rem;
+              background: #f4f4f4; border: 1px solid #c6c7c6; border-radius: 4px; margin-top: .4rem;
               font: 12.5px/1.5 "IBM Plex Mono", ui-monospace, monospace; }
   /* Row actions: 44px tap area without changing the row's look. */
   #batch a, #recent a { flex: none; min-width: 44px; min-height: 44px; display: flex;
               align-items: center; justify-content: flex-end; margin: -.35rem 0; }
-  #batch a { color: #750014; text-decoration: none; cursor: pointer; }
-  #recent a { color: #750014; text-decoration: none; cursor: pointer; }
-  #log { margin-top: 1.2rem; padding: .8rem; background: #f2f4f8; border: 1px solid #dde1e6;
-         border-radius: 4px; color: #626a73;
+  #batch a { color: #c84113; text-decoration: none; cursor: pointer; }
+  #recent a { color: #13294b; text-decoration: none; cursor: pointer; }
+  #log { margin-top: 1.2rem; padding: .8rem; background: #f4f4f4; border: 1px solid #c6c7c6;
+         border-radius: 4px; color: #707372;
          font: 12px/1.6 "IBM Plex Mono", ui-monospace, monospace; white-space: pre-wrap; display: none; }
-  #log a { color: #750014; }
-  .status-merged { color: #750014; font-weight: 700; }
-  .status-error, .status-checks-failed { color: #750014; font-weight: 700; }
+  #log a { color: #13294b; }
+  .status-merged { color: #13294b; font-weight: 700; }
+  .status-error, .status-checks-failed { color: #c84113; font-weight: 700; }
 </style>
 </head>
 <body>

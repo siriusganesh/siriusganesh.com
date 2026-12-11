@@ -21,20 +21,20 @@
 :root {
   /* Light background, Pickle-inspired but navy instead of green */
   --bg: #ffffff;
-  --bg-tint: #f2f4f8;        /* very light warm gray, lighter than Gray 10 */
-  --text: #212326;           /* off-black, not pure black */
-  --text-heading: #40464c;   /* Gray 50 */
-  --text-dim: #626a73;       /* Gray 40 */
-  --text-faint: #626a73;     /* WCAG AA on white — 4.84:1 */
-  --border: #dde1e6;         /* very light gray for rules */
-  --border-strong: #8b959e;  /* Gray 30 */
+  --bg-tint: #f4f4f4;        /* very light warm gray, lighter than Gray 10 */
+  --text: #252525;           /* off-black, not pure black */
+  --text-heading: #13294b;   /* Gray 50 */
+  --text-dim: #707372;       /* Gray 40 */
+  --text-faint: #707372;     /* WCAG AA on white — 4.84:1 */
+  --border: #c6c7c6;         /* very light gray for rules */
+  --border-strong: #8e9090;  /* Gray 30 */
 
-  --navy: #750014;           /* brand navy */
-  --navy-deep: #52000e;      /* darker navy for hover */
-  --navy-soft: #f1e6e8;      /* soft navy for subtle tints */
-  --red: #ff1423;            /* brand red — used for the H1 period accent and matched
+  --navy: #13294b;           /* brand navy */
+  --navy-deep: #c84113;      /* darker navy for hover */
+  --navy-soft: #c4e9f5;      /* soft navy for subtle tints */
+  --red: #ff5f05;            /* brand red — used for the H1 period accent and matched
                                 across siriusganesh.com, co-14ers, bananagrams */
-  --red-soft: #ffeced;       /* soft tint paired with --red */
+  --red-soft: #f4f4f4;       /* soft tint paired with --red */
 
   --font-sans: Verdana, Geneva, "DejaVu Sans", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -1199,3 +1199,7 @@ footer.page-footer {
   .log-table { font-size: 0.76rem; }
   .log-table th, .log-table td { padding: 0.45rem 0.5rem; }
 }
+
+/* Illinois neutrals: Storm (#707372) is 4.35:1 on Storm 95 (#f4f4f4), below AA for
+   small text. On gray surfaces in the light theme, dim and faint text uses Storm 10. */
+:is(.about-tile.text, .bean-card, .log-table tr.notes-detail > td.notes-detail-cell) { --text-dim: var(--text); --text-faint: var(--text); }

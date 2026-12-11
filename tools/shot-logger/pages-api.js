@@ -132,13 +132,13 @@
     box.style.marginTop = '2.2rem';
     box.innerHTML =
       '<summary class="h2" style="margin-top:0">GitHub token</summary>' +
-      '<p style="font-size:.8rem;color:#626a73">Fine-grained token, repository ' + REPO +
+      '<p style="font-size:.8rem;color:#707372">Fine-grained token, repository ' + REPO +
       ' only, permission Actions: read and write. Stored in this browser only.</p>' +
       '<input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_...">' +
       '<div class="row" style="grid-template-columns:1fr 1fr">' +
       '<button id="ghSave" type="button" class="secondary">Save token</button>' +
       '<button id="ghClear" type="button" class="secondary">Remove token</button></div>' +
-      '<p id="ghStatus" style="font-size:.8rem;color:#626a73"></p>';
+      '<p id="ghStatus" style="font-size:.8rem;color:#707372"></p>';
     (document.querySelector('main') || document.body).appendChild(box);
     const status = () => {
       const has = !!store.get(K_TOKEN);
