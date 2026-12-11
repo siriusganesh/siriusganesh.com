@@ -21,20 +21,21 @@
 :root {
   /* Light background, Pickle-inspired but navy instead of green */
   --bg: #ffffff;
-  --bg-tint: #f2f4f8;        /* very light warm gray, lighter than Gray 10 */
-  --text: #212326;           /* off-black, not pure black */
-  --text-heading: #40464c;   /* Gray 50 */
-  --text-dim: #626a73;       /* Gray 40 */
-  --text-faint: #626a73;     /* WCAG AA on white — 4.84:1 */
-  --border: #dde1e6;         /* very light gray for rules */
-  --border-strong: #8b959e;  /* Gray 30 */
+  --bg-tint: #f4f4f4;        /* very light warm gray, lighter than Gray 10 */
+  --text: #252525;           /* off-black, not pure black */
+  --text-heading: #13294b;   /* Gray 50 */
+  --text-dim: #707372;       /* Gray 40 */
+  --text-faint: #707372;     /* WCAG AA on white — 4.84:1 */
+  --border: #c6c7c6;         /* very light gray for rules */
+  --border-strong: #8e9090;  /* Gray 30 */
 
-  --navy: #750014;           /* brand navy */
-  --navy-deep: #52000e;      /* darker navy for hover */
-  --navy-soft: #f1e6e8;      /* soft navy for subtle tints */
-  --red: #ff1423;            /* brand red — used for the H1 period accent and matched
+  --navy: #13294b;           /* brand navy */
+  --navy-deep: #c84113;      /* darker navy for hover */
+  --navy-soft: #c4e9f5;      /* soft navy for subtle tints */
+  --hover: #c84113;          /* link and control hover: Altgeld, accessible orange */
+  --red: #ff5f05;            /* brand red — used for the H1 period accent and matched
                                 across siriusganesh.com, co-14ers, bananagrams */
-  --red-soft: #ffeced;       /* soft tint paired with --red */
+  --red-soft: #f4f4f4;       /* soft tint paired with --red */
 
   --font-sans: Verdana, Geneva, "DejaVu Sans", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -80,8 +81,8 @@ a {
 }
 
 a:hover {
-  color: var(--navy-deep);
-  border-bottom-color: var(--navy-deep);
+  color: var(--hover);
+  border-bottom-color: var(--hover);
 }
 
 code, kbd, samp, pre, .mono {
@@ -218,7 +219,7 @@ nav.topnav a {
   letter-spacing: 0.04em;
 }
 
-nav.topnav a:hover { color: var(--navy); }
+nav.topnav a:hover { color: var(--hover); }
 
 /* ---------- Projects dropdown ---------- */
 nav.topnav .has-dropdown { position: relative; }
@@ -247,7 +248,7 @@ nav.topnav details > summary::after {
 }
 nav.topnav details[open] > summary::after { transform: rotate(180deg); }
 nav.topnav details > summary:hover,
-nav.topnav details[open] > summary { color: var(--navy); }
+nav.topnav details[open] > summary { color: var(--hover); }
 
 nav.topnav .dropdown-menu {
   position: absolute;
@@ -282,8 +283,8 @@ nav.topnav .dropdown-menu a {
 }
 nav.topnav .dropdown-menu a:hover {
   background: var(--navy-soft);
-  border-color: var(--navy);
-  color: var(--navy);
+  border-color: var(--hover);
+  color: var(--hover);
 }
 
 /* The current page's own item in the dropdown is dimmed and not clickable.
@@ -311,7 +312,7 @@ nav.topnav .dropdown-menu .ext-arrow {
   color: var(--text-faint);
   margin-left: 0.15rem;
 }
-nav.topnav .dropdown-menu a:hover .ext-arrow { color: var(--navy); }
+nav.topnav .dropdown-menu a:hover .ext-arrow { color: var(--hover); }
 
 /* ========== HERO ========== */
 .hero {
@@ -368,7 +369,7 @@ nav.topnav .dropdown-menu a:hover .ext-arrow { color: var(--navy); }
 .meta-row .pin:first-child::before { content: none; margin: 0; }
 
 .meta-row a { color: var(--text-dim); border-color: var(--border); }
-.meta-row a:hover { color: var(--navy); border-color: var(--navy); }
+.meta-row a:hover { color: var(--hover); border-color: var(--hover); }
 
 /* ========== SECTION HEADERS (bracketed, Pickle-style) ========== */
 section.block { margin: 4rem 0; }
@@ -589,8 +590,8 @@ section.block > header .meta {
 
 .research-more > summary::-webkit-details-marker { display: none; }
 .research-more > summary:hover {
-  color: var(--navy-deep);
-  border-bottom-color: var(--navy-deep);
+  color: var(--hover);
+  border-bottom-color: var(--hover);
 }
 
 .research-more > summary .more-label::before { content: "+ "; }
@@ -652,7 +653,7 @@ section.block > header .meta {
   color: var(--text-heading);
 }
 
-.press-card h3 a:hover { color: var(--navy); }
+.press-card h3 a:hover { color: var(--hover); }
 
 .press-card h3 .ext-arrow {
   color: var(--navy);
@@ -771,7 +772,7 @@ section.block > header .meta {
 .tile-link:focus-visible { outline: none; }
 .tile-link:focus-visible::after { outline: 2px solid var(--navy); outline-offset: -2px; }
 .about-tile:has(.tile-link) { transition: border-color 0.15s; }
-.about-tile:has(.tile-link:hover) { border-color: var(--navy); }
+.about-tile:has(.tile-link:hover) { border-color: var(--hover); }
 .about-tile:has(.tile-link:hover) .tile-link { text-decoration: underline; }
 
 .tile-headline {
@@ -1165,8 +1166,8 @@ footer.page-footer {
 
 .notes-toggle:hover,
 .notes-toggle:focus-visible {
-  color: var(--navy);
-  border-color: var(--navy);
+  color: var(--hover);
+  border-color: var(--hover);
   background: var(--navy-soft);
   outline: none;
 }
@@ -1199,3 +1200,7 @@ footer.page-footer {
   .log-table { font-size: 0.76rem; }
   .log-table th, .log-table td { padding: 0.45rem 0.5rem; }
 }
+
+/* Illinois neutrals: Storm (#707372) is 4.35:1 on Storm 95 (#f4f4f4), below AA for
+   small text. On gray surfaces in the light theme, dim and faint text uses Storm 10. */
+:is(.about-tile.text, .bean-card, .log-table tr.notes-detail > td.notes-detail-cell) { --text-dim: var(--text); --text-faint: var(--text); }
