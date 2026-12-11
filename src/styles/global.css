@@ -32,6 +32,7 @@
   --navy: #13294b;           /* brand navy */
   --navy-deep: #c84113;      /* darker navy for hover */
   --navy-soft: #c4e9f5;      /* soft navy for subtle tints */
+  --hover: #c84113;          /* link and control hover: Altgeld, accessible orange */
   --red: #ff5f05;            /* brand red — used for the H1 period accent and matched
                                 across siriusganesh.com, co-14ers, bananagrams */
   --red-soft: #f4f4f4;       /* soft tint paired with --red */
@@ -80,8 +81,8 @@ a {
 }
 
 a:hover {
-  color: var(--navy-deep);
-  border-bottom-color: var(--navy-deep);
+  color: var(--hover);
+  border-bottom-color: var(--hover);
 }
 
 code, kbd, samp, pre, .mono {
@@ -218,7 +219,7 @@ nav.topnav a {
   letter-spacing: 0.04em;
 }
 
-nav.topnav a:hover { color: var(--navy); }
+nav.topnav a:hover { color: var(--hover); }
 
 /* ---------- Projects dropdown ---------- */
 nav.topnav .has-dropdown { position: relative; }
@@ -247,7 +248,7 @@ nav.topnav details > summary::after {
 }
 nav.topnav details[open] > summary::after { transform: rotate(180deg); }
 nav.topnav details > summary:hover,
-nav.topnav details[open] > summary { color: var(--navy); }
+nav.topnav details[open] > summary { color: var(--hover); }
 
 nav.topnav .dropdown-menu {
   position: absolute;
@@ -282,8 +283,8 @@ nav.topnav .dropdown-menu a {
 }
 nav.topnav .dropdown-menu a:hover {
   background: var(--navy-soft);
-  border-color: var(--navy);
-  color: var(--navy);
+  border-color: var(--hover);
+  color: var(--hover);
 }
 
 /* The current page's own item in the dropdown is dimmed and not clickable.
@@ -311,7 +312,7 @@ nav.topnav .dropdown-menu .ext-arrow {
   color: var(--text-faint);
   margin-left: 0.15rem;
 }
-nav.topnav .dropdown-menu a:hover .ext-arrow { color: var(--navy); }
+nav.topnav .dropdown-menu a:hover .ext-arrow { color: var(--hover); }
 
 /* ========== HERO ========== */
 .hero {
@@ -368,7 +369,7 @@ nav.topnav .dropdown-menu a:hover .ext-arrow { color: var(--navy); }
 .meta-row .pin:first-child::before { content: none; margin: 0; }
 
 .meta-row a { color: var(--text-dim); border-color: var(--border); }
-.meta-row a:hover { color: var(--navy); border-color: var(--navy); }
+.meta-row a:hover { color: var(--hover); border-color: var(--hover); }
 
 /* ========== SECTION HEADERS (bracketed, Pickle-style) ========== */
 section.block { margin: 4rem 0; }
@@ -589,8 +590,8 @@ section.block > header .meta {
 
 .research-more > summary::-webkit-details-marker { display: none; }
 .research-more > summary:hover {
-  color: var(--navy-deep);
-  border-bottom-color: var(--navy-deep);
+  color: var(--hover);
+  border-bottom-color: var(--hover);
 }
 
 .research-more > summary .more-label::before { content: "+ "; }
@@ -652,7 +653,7 @@ section.block > header .meta {
   color: var(--text-heading);
 }
 
-.press-card h3 a:hover { color: var(--navy); }
+.press-card h3 a:hover { color: var(--hover); }
 
 .press-card h3 .ext-arrow {
   color: var(--navy);
@@ -771,7 +772,7 @@ section.block > header .meta {
 .tile-link:focus-visible { outline: none; }
 .tile-link:focus-visible::after { outline: 2px solid var(--navy); outline-offset: -2px; }
 .about-tile:has(.tile-link) { transition: border-color 0.15s; }
-.about-tile:has(.tile-link:hover) { border-color: var(--navy); }
+.about-tile:has(.tile-link:hover) { border-color: var(--hover); }
 .about-tile:has(.tile-link:hover) .tile-link { text-decoration: underline; }
 
 .tile-headline {
@@ -1165,8 +1166,8 @@ footer.page-footer {
 
 .notes-toggle:hover,
 .notes-toggle:focus-visible {
-  color: var(--navy);
-  border-color: var(--navy);
+  color: var(--hover);
+  border-color: var(--hover);
   background: var(--navy-soft);
   outline: none;
 }
