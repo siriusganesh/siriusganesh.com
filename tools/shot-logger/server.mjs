@@ -883,7 +883,7 @@ $('f').onsubmit = (ev) => {
     grind: $('grind').value || undefined, basket: $('basket').value || undefined,
     temp: $('temp').value || undefined, puckScreen: $('puckScreen').checked,
     method: 'espresso',
-    pressureBar: 9,
+    pressureBar: 6,
     notes: $('notes').value || undefined,
     flag: $('flag').value || undefined,
   } });

@@ -12,7 +12,7 @@ export type BrewEntry = {
   doseG: number;       // input dry coffee, grams
   yieldG: number;      // output in cup, grams
   timeS: number;       // pull time in seconds, from first drop hitting the cup
-  pressureBar?: number; // brew pressure in bar. 10 through 2026-12-03, 9 from 2026-12-04
+  pressureBar?: number; // brew pressure in bar. 10 through 2026-12-03, 9 2026-12-04 to 2026-12-16, 6 from 2026-12-17 (OPV change)
   grind?: string;      // grinder setting, free text (e.g. "DF64 #7")
   basket?: string;     // e.g. "DEX 15g"
   temp?: string;       // e.g. "Mid" on MaraX
@@ -7125,7 +7125,7 @@ export const brews: BrewEntry[] = [
     doseG: 17.5,
     yieldG: 42.6,
     timeS: 32,
-    pressureBar: 9,
+    pressureBar: 6,
     grind: 'DF64 #7',
     basket: 'Big Bang h23.5',
     temp: 'Mid',
@@ -7140,7 +7140,7 @@ export const brews: BrewEntry[] = [
     doseG: 17.5,
     yieldG: 42.4,
     timeS: 38,
-    pressureBar: 9,
+    pressureBar: 6,
     grind: 'DF64 #7',
     basket: 'Big Bang h23.5',
     temp: 'Mid',
