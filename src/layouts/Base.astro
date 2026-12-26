@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { buildVersion } from '../lib/version';
 interface Props {
   title?: string;
   description?: string;
@@ -23,6 +24,7 @@ const docDate = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,
 // page, so we only need an isCoffee flag here.
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCoffee = currentPath === '/coffee';
+const version = buildVersion();
 ---
 <!doctype html>
 <html lang="en">
@@ -95,7 +97,7 @@ const isCoffee = currentPath === '/coffee';
     <footer class="page-footer">
       <span>{docDate}</span>
       <span>sirius ganesh · denver, co</span>
-      <span>v1.0</span>
+      <span>{version}</span>
     </footer>
 
     <script>
