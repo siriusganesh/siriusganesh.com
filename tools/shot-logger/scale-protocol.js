@@ -67,7 +67,15 @@ export function parseWeightPacket(bytes) {
 }
 
 // Detects start and end of a shot from the packet stream.
-// Start: timer value rises. End: timer value and weight both stay still for holdMs.
+//
+// Start: the timer value rises.
+// Stop: the timer stops rising. In auto mode the Mini holds the result on its
+// display but reports time 0 in its packets after it stops, so the shot time is
+// the last running timer value, not the value in the packet that shows the stop.
+// End: after the stop, the weight stays within weightTolerance for holdMs.
+// The end event carries two weights, so the yield choice can be made later:
+//   weightAtStop: weight in the last packet with a rising timer
+//   weight: settled weight at the end of the hold (includes any drips)
 // Times use the packet arrival clock passed in as nowMs.
 export class ShotDetector {
   constructor({ holdMs = 2000, weightTolerance = 0.1, minShotSeconds = 5 } = {}) {
@@ -80,36 +88,41 @@ export class ShotDetector {
   reset() {
     this.running = false;
     this.lastMs = null;
-    this.stillSince = null;
-    this.stillWeight = null;
+    this.runMs = 0;          // last timer value seen while it was rising
+    this.runWeight = null;   // weight in that packet
+    this.settleSince = null; // when the weight last became still after the stop
+    this.settleWeight = null;
   }
 
   // Returns an event object or null.
   push(packet, nowMs) {
     let event = null;
-    const timerMoved = this.lastMs !== null && packet.ms !== this.lastMs;
+    const rising = this.lastMs !== null && packet.ms > this.lastMs;
 
     if (!this.running) {
-      if (timerMoved && packet.ms > this.lastMs) {
+      if (rising) {
         this.running = true;
-        this.stillSince = null;
+        this.runMs = packet.ms;
+        this.runWeight = packet.weight;
+        this.settleSince = null;
         event = { type: "start", ms: packet.ms, weight: packet.weight };
       }
-    } else if (timerMoved) {
-      this.stillSince = null;
-    } else {
-      // Timer did not change. Check weight stability.
-      if (this.stillSince === null) {
-        this.stillSince = nowMs;
-        this.stillWeight = packet.weight;
-      } else if (Math.abs(packet.weight - this.stillWeight) > this.weightTolerance) {
-        this.stillSince = nowMs;
-        this.stillWeight = packet.weight;
-      } else if (nowMs - this.stillSince >= this.holdMs) {
+    } else if (rising) {
+      // Timer is running (again). Cancel any settle in progress.
+      this.runMs = packet.ms;
+      this.runWeight = packet.weight;
+      this.settleSince = null;
+    } else if (this.lastMs !== null) {
+      // Timer is not rising: frozen, or reset to 0 by the scale.
+      if (this.settleSince === null || Math.abs(packet.weight - this.settleWeight) > this.weightTolerance) {
+        this.settleSince = nowMs;
+        this.settleWeight = packet.weight;
+      } else if (nowMs - this.settleSince >= this.holdMs) {
         this.running = false;
-        this.stillSince = null;
-        if (packet.seconds >= this.minShotSeconds) {
-          event = { type: "end", seconds: packet.seconds, weight: packet.weight };
+        this.settleSince = null;
+        const seconds = this.runMs / 1000;
+        if (seconds >= this.minShotSeconds) {
+          event = { type: "end", seconds, weight: packet.weight, weightAtStop: this.runWeight };
         }
       }
     }
