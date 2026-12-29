@@ -14,6 +14,23 @@ node tools/shot-logger/server.mjs
 
 Requires Node ≥ 22.6 and an authenticated `gh`. Binds to localhost only.
 
+## Scale (hosted page only)
+
+The Pages build adds a "Scale" box for a BOOKOO Themis Mini over Web Bluetooth.
+It shows only in a browser that has Web Bluetooth (Bluefy on iPhone); Safari
+never shows it, and the local server page does not include it.
+
+- **Use as dose** copies the live weight into Dose (scale in weight mode).
+- **Shot end** (scale in auto mode) fills Yield and Time. Time is the scale
+  timer to 0.1 s. The page never submits; check the values, then add the shot.
+- Filling is skipped while a past shot is being corrected.
+
+Files: `scale.js` (page code), `scale-protocol.js` (packet parser and shot
+detector, tested by `node tools/shot-logger/scale-protocol.test.mjs`).
+`build-pages.mjs` copies both and puts a content hash in the script URL so a
+cached copy cannot pair with a newer one. Protocol source:
+github.com/BooKooCode/OpenSource, `bookoo_mini_scale/protocols.md`.
+
 ## Deliberate choices
 
 - **Throwaway worktree per shot.** Every submission branches from
