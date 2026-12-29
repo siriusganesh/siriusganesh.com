@@ -601,15 +601,30 @@ const PAGES_HEAD = `<meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="pages-api.js"></script>`;
 
+// Optional scale support (Pages build only). A module script, so it runs after
+// the page is parsed. The version query busts the cache of scale.js and of the
+// scale-protocol.js it imports; build-pages.mjs passes a content hash.
+const scaleTag = (ver) => `<script type="module" src="scale.js?v=${ver}"></script>`;
+
+// Hidden until scale.js finds Web Bluetooth (Bluefy). Safari never shows it.
+const SCALE_BOX = `<div id="scaleBox" hidden>
+  <button id="scaleConnect" type="button" class="secondary">Connect scale</button>
+  <div id="scaleLive" hidden>
+    <span id="scaleWeight">-</span><span class="unit">g</span>
+    <button id="useDose" type="button" class="secondary">Use as dose</button>
+  </div>
+  <div id="scaleStatus" role="status" aria-live="polite"></div>
+</div>`;
+
 /** mode: 'local' (served by this process) or 'pages' (GitHub Pages build). */
-export function renderPage(mode = 'local') {
+export function renderPage(mode = 'local', scaleVer = '') {
   return /* html */ `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shot logger</title>
-${mode === 'pages' ? PAGES_HEAD : ''}
+${mode === 'pages' ? PAGES_HEAD + '\n' + scaleTag(scaleVer) : ''}
 <style>
   /* Palette and type from src/styles/global.css (the /coffee page theme). */
   :root { color-scheme: light; }
@@ -661,6 +676,14 @@ ${mode === 'pages' ? PAGES_HEAD : ''}
               align-items: center; justify-content: flex-end; margin: -.35rem 0; }
   #batch a { color: #c84113; text-decoration: none; cursor: pointer; }
   #recent a { color: #13294b; text-decoration: none; cursor: pointer; }
+  #scaleBox { margin-top: 1rem; }
+  #scaleBox button { margin-top: .6rem; }
+  #scaleLive { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
+  #scaleLive[hidden] { display: none; }
+  #scaleLive button { margin-top: 0; width: auto; flex: 1; }
+  #scaleWeight { font: 700 1.6rem/1 "IBM Plex Mono", ui-monospace, Menlo, monospace; color: #13294b; min-width: 4.5ch; text-align: right; }
+  #scaleLive .unit { color: #707372; font-size: .85rem; }
+  #scaleStatus { margin-top: .4rem; font-size: .8rem; color: #707372; min-height: 1.2em; }
   #log { margin-top: 1.2rem; padding: .8rem; background: #f4f4f4; border: 1px solid #c6c7c6;
          border-radius: 4px; color: #707372;
          font: 12px/1.6 "IBM Plex Mono", ui-monospace, monospace; white-space: pre-wrap; display: none; }
@@ -673,14 +696,15 @@ ${mode === 'pages' ? PAGES_HEAD : ''}
 <main>
 <h1>Shot logger<span class="accent">.</span></h1>
 <div id="editing" hidden>Editing <span id="editWhat"></span> — <a id="cancelEdit">cancel</a></div>
+${mode === 'pages' ? SCALE_BOX : ''}
 <form id="f">
   <label for="bag">Bag</label>
   <select id="bag"></select>
   <div class="row">
-    <!-- inputmode: decimal pad (digits + dot) for grams, digit pad for seconds. -->
+    <!-- inputmode: decimal pad (digits + dot) for grams and seconds. Time takes 0.1 s from the scale. -->
     <div><label for="doseG">Dose g</label><input id="doseG" type="number" inputmode="decimal" step="0.1" min="0" autocomplete="off" required></div>
     <div><label for="yieldG">Yield g</label><input id="yieldG" type="number" inputmode="decimal" step="0.1" min="0" autocomplete="off" required></div>
-    <div><label for="timeS">Time s</label><input id="timeS" type="number" inputmode="numeric" pattern="[0-9]*" step="1" min="0" autocomplete="off" required></div>
+    <div><label for="timeS">Time s</label><input id="timeS" type="number" inputmode="decimal" step="0.1" min="0" autocomplete="off" required></div>
   </div>
   <div class="row">
     <div><label for="grind">Grind</label><select id="grind"></select></div>
