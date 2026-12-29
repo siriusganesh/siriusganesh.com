@@ -55,9 +55,11 @@ async function init() {
       status('Shot ended while editing a past shot. Fields not filled.');
       return;
     }
+    // Yield choice is open: e.weight is the settled weight after drips,
+    // e.weightAtStop is the weight when the timer stopped. Both are shown.
     setField('yieldG', e.weight.toFixed(1));
     setField('timeS', e.seconds.toFixed(1));
-    status(`Shot: ${e.weight.toFixed(1)} g in ${e.seconds.toFixed(1)} s. Check, then add the shot.`);
+    status(`Shot: ${e.weight.toFixed(1)} g settled (${e.weightAtStop.toFixed(1)} g at stop) in ${e.seconds.toFixed(1)} s. Check, then add the shot.`);
     step('dose'); // next shot starts with the dose again
   }
 

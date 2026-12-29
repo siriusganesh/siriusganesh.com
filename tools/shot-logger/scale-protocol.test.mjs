@@ -60,4 +60,53 @@ for (let i = 1; i <= 10; i++) feed2(i * 100, 5);
 for (let i = 0; i < 30; i++) feed2(1000, 5);
 assert.deepEqual(ev2.map((e) => e.type), ["start"]);
 
+// Auto mode ends with the scale reporting time 0 while it flashes the result.
+// Shot time must come from the last running timer value (14.2 s), not from 0.
+{
+  const d3 = new ShotDetector(); const ev3 = []; now = 0;
+  const f3 = (ms, w) => { const e = d3.push(parseWeightPacket(packet({ ms, weight: w })), now); if (e) ev3.push(e); now += 100; };
+  for (let i = 0; i < 10; i++) f3(0, 0);
+  for (let i = 1; i <= 142; i++) f3(i * 100, i * 1.2);          // 14.2 s, ends near 170.4 g
+  for (let i = 0; i < 40; i++) f3(0, 170.4 + (i < 5 ? i * 0.05 : 0.2)); // reset to 0, small drip, then still
+  assert.deepEqual(ev3.map((e) => e.type), ["start", "end"]);
+  assert.equal(ev3[1].seconds, 14.2);
+  assert.ok(Math.abs(ev3[1].weightAtStop - 170.4) < 0.01);
+  assert.ok(Math.abs(ev3[1].weight - 170.6) < 0.01);
+}
+
+// Weight still moving by more than 0.1 g after the stop delays the end.
+{
+  const d4 = new ShotDetector(); const ev4 = []; now = 0;
+  const f4 = (ms, w) => { const e = d4.push(parseWeightPacket(packet({ ms, weight: w })), now); if (e) ev4.push(e); now += 100; };
+  for (let i = 0; i < 5; i++) f4(0, 0);
+  for (let i = 1; i <= 100; i++) f4(i * 100, i * 0.3);
+  for (let i = 0; i < 15; i++) f4(0, 30 + i * 0.3);             // keeps rising 1.5 s: no end yet
+  assert.equal(ev4.filter((e) => e.type === "end").length, 0);
+  for (let i = 0; i < 30; i++) f4(0, 34.5);                     // then settles
+  assert.equal(ev4.filter((e) => e.type === "end").length, 1);
+}
+
+// Timer rising again during the settle cancels it. A second shot after a reset still starts and ends.
+{
+  const d5 = new ShotDetector(); const ev5 = []; now = 0;
+  const f5 = (ms, w) => { const e = d5.push(parseWeightPacket(packet({ ms, weight: w })), now); if (e) ev5.push(e); now += 100; };
+  for (let i = 0; i < 5; i++) f5(0, 0);
+  for (let i = 1; i <= 80; i++) f5(i * 100, i * 0.4);           // 8 s
+  for (let i = 0; i < 10; i++) f5(8000, 32);                    // frozen 1 s, under the hold
+  for (let i = 81; i <= 120; i++) f5(i * 100, 32 + (i - 80) * 0.4); // timer rises again to 12 s
+  for (let i = 0; i < 30; i++) f5(0, 48);                       // reset to 0, still
+  for (let i = 1; i <= 70; i++) f5(i * 100, i * 0.5);           // second shot, 7 s
+  for (let i = 0; i < 30; i++) f5(0, 35);
+  assert.deepEqual(ev5.map((e) => e.type), ["start", "end", "start", "end"]);
+  assert.equal(ev5[1].seconds, 12);
+  assert.equal(ev5[3].seconds, 7);
+}
+
+// No events while the scale is in weight mode (timer stays 0).
+{
+  const d6 = new ShotDetector(); now = 0; let any = false;
+  for (let i = 0; i < 300; i++) { if (d6.push(parseWeightPacket(packet({ ms: 0, weight: i * 0.2 })), now)) any = true; now += 100; }
+  assert.equal(any, false);
+}
+
 console.log("all tests passed");
