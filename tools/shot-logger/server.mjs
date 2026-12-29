@@ -613,6 +613,7 @@ const SCALE_BOX = `<div id="scaleBox" hidden>
     <span id="scaleWeight">-</span><span class="unit">g</span>
     <button id="useDose" type="button" class="secondary">Use as dose</button>
   </div>
+  <div id="scaleStep" role="status" aria-live="polite"></div>
   <div id="scaleStatus" role="status" aria-live="polite"></div>
 </div>`;
 
@@ -683,6 +684,9 @@ ${mode === 'pages' ? PAGES_HEAD + '\n' + scaleTag(scaleVer) : ''}
   #scaleLive button { margin-top: 0; width: auto; flex: 1; }
   #scaleWeight { font: 700 1.6rem/1 "IBM Plex Mono", ui-monospace, Menlo, monospace; color: #13294b; min-width: 4.5ch; text-align: right; }
   #scaleLive .unit { color: #707372; font-size: .85rem; }
+  #scaleStep { margin-top: .6rem; padding: .5rem .7rem; background: #f4f4f4; border-left: 3px solid #ff5f05;
+               font-size: .85rem; color: #252525; }
+  #scaleStep:empty { display: none; }
   #scaleStatus { margin-top: .4rem; font-size: .8rem; color: #707372; min-height: 1.2em; }
   #log { margin-top: 1.2rem; padding: .8rem; background: #f4f4f4; border: 1px solid #c6c7c6;
          border-radius: 4px; color: #707372;

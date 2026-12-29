@@ -24,6 +24,9 @@ never shows it, and the local server page does not include it.
 - **Shot end** (scale in auto mode) fills Yield and Time. Time is the scale
   timer to 0.1 s. The page never submits; check the values, then add the shot.
 - Filling is skipped while a past shot is being corrected.
+- The Mini cannot be switched between modes over Bluetooth, and its packets do not
+  report the mode. A step line prompts: 1 dose (weight mode), 2 shot (auto mode).
+  It is guidance only; shot detection does not depend on it.
 
 Files: `scale.js` (page code), `scale-protocol.js` (packet parser and shot
 detector, tested by `node tools/shot-logger/scale-protocol.test.mjs`).
