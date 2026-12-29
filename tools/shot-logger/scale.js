@@ -5,6 +5,10 @@
 // Dose: tap "Use as dose" while the scale is in weight mode.
 // Yield and time: the scale in auto mode. When the shot ends, the page fills the
 // Yield and Time fields. It never submits. Check the values, then add the shot.
+//
+// The Mini's Bluetooth protocol has no command to change its mode, and its
+// packets do not report the mode. So the page only prompts for the mode change.
+// The step line is guidance. Shot detection does not depend on it.
 
 const $ = (id) => document.getElementById(id);
 const box = $('scaleBox');
@@ -16,6 +20,12 @@ if (box && navigator.bluetooth) {
 
 async function init() {
   const status = (text) => { $('scaleStatus').textContent = text; };
+  const STEP = {
+    dose: 'Step 1 of 2, dose: set the scale to weight mode, weigh the beans, tap Use as dose.',
+    shot: 'Step 2 of 2, shot: set the scale to auto mode, place the cup, pull the shot.',
+    running: 'Shot running. Keep the cup on the scale until it stops.',
+  };
+  const step = (name) => { $('scaleStep').textContent = name ? STEP[name] : ''; };
   const describe = (e) => (e && (e.message || e.name)) || String(e);
 
   let P;
@@ -48,6 +58,7 @@ async function init() {
     setField('yieldG', e.weight.toFixed(1));
     setField('timeS', e.seconds.toFixed(1));
     status(`Shot: ${e.weight.toFixed(1)} g in ${e.seconds.toFixed(1)} s. Check, then add the shot.`);
+    step('dose'); // next shot starts with the dose again
   }
 
   function onPacket(event) {
@@ -58,6 +69,7 @@ async function init() {
     weight = p.weight;
     $('scaleWeight').textContent = p.weight.toFixed(1);
     const e = detector.push(p, performance.now());
+    if (e && e.type === 'start') step('running');
     if (e && e.type === 'end') onShotEnd(e);
   }
 
@@ -65,6 +77,7 @@ async function init() {
     $('scaleLive').hidden = true;
     $('scaleConnect').textContent = 'Connect scale';
     weight = null;
+    step(null);
     status('Scale disconnected.');
   }
 
@@ -89,7 +102,8 @@ async function init() {
       detector.reset();
       $('scaleLive').hidden = false;
       $('scaleConnect').textContent = 'Disconnect scale';
-      status('Connected. Weigh beans, or pull a shot in auto mode.');
+      status('Connected.');
+      step('dose');
     } catch (e) {
       status(`Scale error: ${describe(e)}`);
     }
@@ -102,5 +116,6 @@ async function init() {
     }
     setField('doseG', weight.toFixed(1));
     status(`Dose set to ${weight.toFixed(1)} g.`);
+    step('shot');
   };
 }
