@@ -285,7 +285,7 @@ export const press: PressItem[] = [
 // About section paragraphs — genuinely off-the-clock. Career/P&L talk
 // belongs in Experience, not here.
 export const aboutParagraphsHtml: string[] = [
-  `Off the clock: <a href="/coffee">espresso</a> (a running shot log on a Lelit MaraX, tracking flow rate against days off roast) and as many <a href="https://siriusganesh.github.io/co-14ers/" target="_blank" rel="noopener">Colorado 14ers</a> as
+  `Off the clock: <a href="https://coffee.siriusganesh.com/" target="_blank" rel="noopener">espresso</a> (a running shot log on a Lelit MaraX, tracking flow rate against days off roast) and as many <a href="https://siriusganesh.github.io/co-14ers/" target="_blank" rel="noopener">Colorado 14ers</a> as
    the calendar allows. <strong>Maple</strong>, our golden retriever and unofficial
    chief morale officer, shows up on most of the good ones.`,
 ];
@@ -303,7 +303,7 @@ export const aboutGallery: AboutTile[] = [
     alt: "Espresso pull on a Lelit machine",
     label: "Espresso",
     caption: "Coffee lab · flow rate vs. roast age",
-    href: "/coffee",
+    href: "https://coffee.siriusganesh.com/",
   },
   {
     kind: "photo",
