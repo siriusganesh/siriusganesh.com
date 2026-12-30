@@ -16,14 +16,6 @@ const {
 const today = new Date();
 const docDate = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
 
-// Normalised current path used to mark the active project in the projects
-// dropdown. Astro's static build serves directory indexes, so the pathname
-// for the coffee page is "/coffee/". Strip the trailing slash for clean
-// equality checks. The dropdown only contains /coffee from the apex domain;
-// the other items live on github.io and can never match the current Astro
-// page, so we only need an isCoffee flag here.
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCoffee = currentPath === '/coffee';
 const version = buildVersion();
 ---
 <!doctype html>
@@ -67,13 +59,9 @@ const version = buildVersion();
               <summary>projects</summary>
               <ul class="dropdown-menu">
                 <li>
-                  <a
-                    href="/coffee"
-                    class:list={[isCoffee && 'is-current']}
-                    aria-current={isCoffee ? 'page' : undefined}
-                    aria-disabled={isCoffee ? 'true' : undefined}
-                    tabindex={isCoffee ? -1 : undefined}
-                  >coffee</a>
+                  <a href="https://coffee.siriusganesh.com/" target="_blank" rel="noopener">
+                    coffee <span class="ext-arrow" aria-hidden="true">↗</span>
+                  </a>
                 </li>
                 <li>
                   <a href="https://siriusganesh.github.io/co-14ers/" target="_blank" rel="noopener">
@@ -101,15 +89,12 @@ const version = buildVersion();
     </footer>
 
     <script>
-      // For any topnav link (brand or section link) whose pathname matches the
-      // current page and has no hash, intercept and smooth-scroll to top
-      // instead of triggering a full reload. Cross-page links (e.g. /coffee
-      // from /, or /#experience from /coffee) are left to navigate normally.
-      // Hash-only links to sections on the current page are also left alone —
-      // CSS scroll-behavior on html handles those smoothly.
-      // Astro's static build serves pages as directory indexes, so the
-      // browser's pathname is "/coffee/" while the link href resolves to
-      // "/coffee". Strip any trailing slash before comparing so they match.
+      // For any topnav link to the current page with no hash, intercept and
+      // smooth-scroll to top instead of triggering a full reload. The origin
+      // check matters: coffee.siriusganesh.com/ has the same "/" pathname as
+      // the home page. Hash-only links to sections on the current page are left
+      // alone; CSS scroll-behavior on html handles those smoothly. Trailing
+      // slashes are stripped before comparing.
       const samePath = (a: string, b: string) =>
         a.replace(/\/$/, '') === b.replace(/\/$/, '');
 
@@ -117,7 +102,11 @@ const version = buildVersion();
         link.addEventListener('click', (event) => {
           const a = event.currentTarget as HTMLAnchorElement;
           const target = new URL(a.href);
-          if (samePath(target.pathname, window.location.pathname) && !target.hash) {
+          if (
+            target.origin === window.location.origin &&
+            samePath(target.pathname, window.location.pathname) &&
+            !target.hash
+          ) {
             event.preventDefault();
             const reduced = window.matchMedia(
               '(prefers-reduced-motion: reduce)'
