@@ -4,6 +4,8 @@ name: Resume figure
 # down to a multiple of 50. The shot log is in the public coffee repo, so this
 # downloads coffee.ts to the path that update.mjs imports. The file is not
 # committed here. LaTeX is installed only when the figure changes.
+# cm-super is required: without it the PDF gets bitmap fonts, and copied text
+# loses its ff, fi and fl letters.
 on:
   schedule:
     - cron: '17 10 * * *'
@@ -40,7 +42,7 @@ jobs:
         if: steps.figure.outputs.changed == 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-extra texlive-fonts-recommended
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-extra texlive-fonts-recommended cm-super
 
       - name: Build resume PDF
         if: steps.figure.outputs.changed == 'true'
